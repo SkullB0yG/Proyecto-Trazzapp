@@ -1,5 +1,5 @@
 from sqlalchemy import create_engine, text
-from sqlalchemy.orm import sessionmaker, declarative_base
+from sqlalchemy.orm import sessionmaker
 from core.config import settingsdb
 
 
@@ -15,6 +15,7 @@ class ConnectionDB:
         f"@{HOST_DB}:{PORT_DB}/{NAME_DB}"
     )
 
+    #El engine nos permite crear conexiones 
     ENGINE=create_engine(DATABASE_URL)
 
     SessionLocal = sessionmaker(bind=ENGINE)

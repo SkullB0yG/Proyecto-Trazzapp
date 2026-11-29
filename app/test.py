@@ -3,11 +3,11 @@ from sqlalchemy import text
 
 
 db = db_connection.get_db()
-Base = db_connection.Base
+session = next(db)
+r = session.query(text("SELECT * FROM usuarios"))
 
 try:
     result=db.execute(text("SELECT * FROM usuarios"))
     print(result.all())
-    Base
 except:
     print("Error")
