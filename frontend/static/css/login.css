@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Vista de Login (/login)
+   ========================================================================== */
+
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background-color: var(--color-bg);
+}
+
+.login-page__theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 30;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-card__brand {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.login-card__intro {
+  text-align: center;
+}
+
+.login-card__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-dark);
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-dark);
+}
+
+.form-input {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-dark);
+  font-size: 0.925rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.form-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(29, 124, 242, 0.2);
+}
+
+.form-input--error {
+  border-color: var(--color-danger-text);
+  background-color: var(--color-input-error-bg);
+}
+
+.form-input--error:focus {
+  border-color: var(--color-danger-text);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.18);
+}
+
+.form-error {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-danger-text);
+  min-height: 18px;
+}
+
+.form-error:empty {
+  display: none;
+}
+
+.login-card__health {
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 68px 16px 24px;
+  }
+
+  .login-page__theme-toggle {
+    top: 14px;
+    right: 16px;
+  }
+
+  .login-card {
+    padding: 24px 20px;
+  }
+}

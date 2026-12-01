@@ -1,0 +1,345 @@
+/* ==========================================================================
+   TrazaApp — Control y Orden
+   Identidad visual base, variables CSS, tipografía y componentes compartidos
+   ========================================================================== */
+
+:root {
+  /* Paleta de identidad visual */
+  --color-primary: #1D7CF2;
+  --color-primary-hover: #155EC0;
+  --color-sidebar: #16283E;
+  --color-dark: #253A56;
+  --color-text-muted: #64748B;
+  --color-bg: #F4F6F9;
+  --color-surface: #FFFFFF;
+  --color-border: #E2E8F0;
+
+  /* Estados semánticos (Activo / Inactivo / Error) */
+  --color-success-bg: #DCFCE7;
+  --color-success-text: #166534;
+  --color-danger-bg: #FEE2E2;
+  --color-danger-text: #991B1B;
+  --color-inactive-bg: #E2E8F0;
+  --color-inactive-text: #475569;
+
+  /* Tipografía */
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Geometría y elevación */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(22, 40, 62, 0.06);
+  --shadow-md: 0 4px 16px rgba(22, 40, 62, 0.09);
+  --sidebar-width: 264px;
+}
+
+/* Reset básico */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-dark);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--color-dark);
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* ==========================================================================
+   Componente Logo
+   ========================================================================== */
+
+.traza-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  user-select: none;
+}
+
+.traza-logo__emblem {
+  flex-shrink: 0;
+  display: block;
+}
+
+.traza-logo__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1;
+}
+
+.traza-logo__name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.85rem;
+  letter-spacing: 0.04em;
+  color: var(--color-dark);
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.traza-logo__accent {
+  color: var(--color-primary);
+}
+
+.traza-logo__subtitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  color: var(--color-dark);
+  margin-top: 2px;
+}
+
+.traza-logo--sm .traza-logo__emblem {
+  width: 40px;
+  height: 40px;
+}
+
+.traza-logo--sm .traza-logo__name {
+  font-size: 1.45rem;
+}
+
+.traza-logo--sm .traza-logo__subtitle {
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+}
+
+.traza-logo--lg .traza-logo__emblem {
+  width: 68px;
+  height: 68px;
+}
+
+.traza-logo--lg .traza-logo__name {
+  font-size: 2.35rem;
+}
+
+.traza-logo--lg .traza-logo__subtitle {
+  font-size: 0.95rem;
+}
+
+.traza-logo--dark .traza-logo__name,
+.traza-logo--dark .traza-logo__subtitle {
+  color: var(--color-surface);
+}
+
+/* ==========================================================================
+   Botones, Tarjetas y Badges compartidos
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn--sm {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--color-dark);
+  border: 1px solid var(--color-border);
+}
+
+.btn--outline:hover {
+  background-color: var(--color-bg);
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 20px 24px;
+}
+
+.card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.card__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.badge--success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.badge--danger {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}
+
+.badge--inactive {
+  background-color: var(--color-inactive-bg);
+  color: var(--color-inactive-text);
+}
+
+/* ==========================================================================
+   Indicador discreto de conexión API (/salud)
+   ========================================================================== */
+
+.api-health {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.api-health__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.api-health__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.api-health__btn:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.api-health__btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.api-health__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.api-health__dot--ok {
+  background-color: var(--color-success-text);
+}
+
+.api-health__dot--error {
+  background-color: var(--color-danger-text);
+}
+
+.api-health__status {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  word-break: break-word;
+}
+
+.api-health__status--ok {
+  color: var(--color-success-text);
+  font-weight: 500;
+}
+
+.api-health__status--error {
+  color: var(--color-danger-text);
+  background-color: var(--color-danger-bg);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+}
