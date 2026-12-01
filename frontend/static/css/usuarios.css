@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Vista de Usuarios de solo lectura (/dashboard/usuarios)
+   ========================================================================== */
+
+.usuarios-view {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.usuarios-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.usuarios-header__eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+}
+
+.usuarios-header__title {
+  font-size: 1.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-dark);
+}
+
+.usuarios-header__subtitle {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.usuarios-table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.usuarios-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.usuarios-table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.usuarios-table thead {
+  background-color: var(--color-surface-subtle);
+}
+
+.usuarios-table th {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.usuarios-table td {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-dark);
+  vertical-align: middle;
+}
+
+.usuarios-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.usuarios-table tbody tr:hover {
+  background-color: var(--color-surface-subtle);
+}
+
+.usuarios-table__name {
+  font-weight: 600;
+  color: var(--color-dark);
+}
+
+.usuarios-table__email {
+  color: var(--color-text-muted);
+}
+
+.badge--active {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.badge--inactive {
+  background-color: var(--color-inactive-bg);
+  color: var(--color-inactive-text);
+}
+
+@media (max-width: 640px) {
+  .usuarios-table th,
+  .usuarios-table td {
+    padding: 12px 14px;
+  }
+}
