@@ -1,5 +1,5 @@
 from sqlalchemy import create_engine, text
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import sessionmaker, DeclarativeBase
 from core.config import settingsdb
 
 
@@ -29,7 +29,6 @@ class ConnectionDB:
             yield db 
         finally:
             db.close()
-
 
 
 db_connection=ConnectionDB()
